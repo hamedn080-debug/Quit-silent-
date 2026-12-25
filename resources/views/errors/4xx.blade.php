@@ -1,3 +1,4 @@
+{{-- Laravel has its own English 404, 419 ... pages and prefers them to this file, so 404.blade.php and the others only point here. --}}
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
