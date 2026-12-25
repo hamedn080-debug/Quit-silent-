@@ -1,0 +1,43 @@
+# Every push is tried on a real Laravel with a real MySQL 8. A green tick on GitHub means it works.
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  laravel-mysql:
+    runs-on: ubuntu-24.04          # PHP 8.3 and Composer are already on this machine
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: pulsemind
+        ports: ['3306:3306']
+        options: --health-cmd="mysqladmin ping" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - run: php -v && composer --version
+      - run: composer install --no-interaction --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - name: Tables up, down and up again, then the demo data
+        run: |
+          php artisan migrate --force
+          php artisan migrate:rollback --force
+          php artisan migrate --seed --force
+      - name: Check the database
+        run: |
+          mysql -h 127.0.0.1 -u root --default-character-set=utf8mb4 --table pulsemind < database/checks/phase1.sql | tee check.txt
+          test "$(grep -c "| OK " check.txt)" -eq 11      # an empty result must not count as a success
+          ! grep -q FAIL check.txt
+      - name: Tests
+        run: |
+          mysql -h 127.0.0.1 -u root -e "CREATE DATABASE pulsemind_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+          php artisan test
+      - name: The first page opens
+        run: |
+          php artisan serve --port=8000 > serve.log 2>&1 &
+          sleep 4
+          curl -sf http://127.0.0.1:8000/ | grep -q "قاعدة البيانات تعمل" || (cat serve.log; tail -50 storage/logs/laravel.log; exit 1)
