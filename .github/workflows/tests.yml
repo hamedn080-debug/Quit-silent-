@@ -36,8 +36,9 @@ jobs:
         run: |
           mysql -h 127.0.0.1 -u root -e "CREATE DATABASE pulsemind_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
           php artisan test
-      - name: The first page opens
+      - name: The login page opens
         run: |
           php artisan serve --port=8000 > serve.log 2>&1 &
           sleep 4
-          curl -sf http://127.0.0.1:8000/ | grep -q "قاعدة البيانات تعمل" || (cat serve.log; tail -50 storage/logs/laravel.log; exit 1)
+          php artisan demo:week 12 | grep -q "week 12"
+          curl -sfL http://127.0.0.1:8000/ | grep -q "كلمة المرور" || (cat serve.log; tail -50 storage/logs/laravel.log; exit 1)

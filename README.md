@@ -9,6 +9,7 @@ Laravel 13 (PHP 8.3) + MySQL 8.0.19 أو أحدث + Blade. ما في Node.
 | [docs/research-plan.md](docs/research-plan.md) | خطة البحث المعدلة |
 | [docs/build-plan.md](docs/build-plan.md) | خطة التنفيذ المطابقة لها، والمراحل |
 | [docs/phase-1.md](docs/phase-1.md) | المرحلة الأولى: الجداول، التشغيل، والتأكد |
+| [docs/phase-2.md](docs/phase-2.md) | المرحلة الثانية: شاشات الموظف، بالصور |
 
 ## التشغيل على جهازك
 
@@ -21,6 +22,6 @@ php artisan migrate:fresh --seed
 php artisan serve
 ```
 
-افتح http://127.0.0.1:8000 وبتظهر صفحة فيها عدد السجلات.
+افتح http://127.0.0.1:8000 وادخل بـ `emp1@example.com` وكلمة المرور `password`.
 
 كل البيانات الموجودة تجريبية ومخترعة. ملف `.env` ما بيترفع أبداً.

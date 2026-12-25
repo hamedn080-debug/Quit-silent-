@@ -1,0 +1,102 @@
+@font-face { font-family: Tajawal; font-weight: 400; font-display: swap; src: url(/fonts/tajawal-400.woff) format("woff"); }
+@font-face { font-family: Tajawal; font-weight: 700; font-display: swap; src: url(/fonts/tajawal-700.woff) format("woff"); }
+
+:root {
+    --ink: #1f2b45;
+    --soft: #566179;
+    --paper: #eef2f8;
+    --sheet: #fff;
+    --rule: #cfd7e5;
+    --blue: #2c5aa8;
+    --blue-soft: #e3ebf8;
+    --beat: #d2553f;
+    --red: #a8321f;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 400 1.0625rem/1.75 Tajawal, Tahoma, sans-serif; }
+main { max-width: 34rem; margin: 0 auto; padding: 1.75rem 1.125rem 3rem; }
+h1 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.35; }
+h2 { margin: 0; font-size: 1.1875rem; line-height: 1.5; }
+p { margin: 0; }
+a { color: var(--blue); text-underline-offset: .2em; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; padding: 0 1.125rem; color: #fff; background: var(--ink); }
+.brand { display: flex; align-items: center; gap: .625rem; color: #fff; font-weight: 700; text-decoration: none; }
+.brand path { fill: none; stroke: #ff9d8a; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.bar :focus-visible { outline-color: #fff; }
+.quiet { min-height: 2.75rem; padding: 0 .75rem; border: 0; color: #dbe3f2; background: none; cursor: pointer; }
+
+.lead { margin-bottom: 1.25rem; color: var(--soft); }
+.notice { margin-bottom: 1.25rem; padding: .75rem 1rem; border-inline-start: 4px solid var(--blue); background: var(--blue-soft); }
+.error { color: var(--red); font-weight: 700; }
+.foot { margin-top: 1.5rem; text-align: center; }
+.foot a { display: inline-block; padding: .5rem; }
+
+.sheet { margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--rule); border-radius: .75rem; background: var(--sheet); }
+.stack > :not([type=hidden]) ~ * { margin-top: 1rem; }
+.done { border-color: var(--blue); }
+.prose h2 { margin-top: 1.375rem; }
+.prose h2:first-child { margin-top: 0; }
+.prose p + p { margin-top: .5rem; }
+.prose ul { margin: .25rem 0 0; padding-inline-start: 1.25rem; }
+.prose li + li { margin-top: .375rem; }
+
+.main, .danger, .button { display: block; width: 100%; min-height: 3.125rem; padding: .6875rem 1rem; border: 0; border-radius: .5rem; font-weight: 700; line-height: 1.75; text-align: center; text-decoration: none; cursor: pointer; }
+.main { color: #fff; background: var(--blue); }
+.main:hover { background: #234a8d; }
+.danger { color: #fff; background: var(--red); }
+.plain { color: var(--blue); background: none; }
+.stack > .main ~ .plain { margin-top: .25rem; }
+button:disabled { opacity: .6; cursor: default; }
+
+.field label { display: block; margin-bottom: .375rem; font-weight: 700; }
+.field small { color: var(--soft); font-weight: 400; }
+.field input, .field textarea { display: block; width: 100%; padding: .6875rem .875rem; border: 1px solid #8794ad; border-radius: .5rem; background: #fff; }
+.field textarea { resize: vertical; }
+.help { margin-top: .375rem; color: var(--soft); font-size: .9375rem; }
+
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+/* A floated legend stays inside its box. Otherwise the browser draws it over the border above. */
+legend { float: inline-start; width: 100%; padding: 0; font-weight: 700; line-height: 1.6; }
+legend + * { clear: both; }
+.choices label, .tick { display: flex; align-items: flex-start; gap: .625rem; padding: .5rem 0; cursor: pointer; }
+.choices legend { margin-bottom: .25rem; }
+.choices input, .tick input { flex: none; width: 1.25rem; height: 1.25rem; margin: .25rem 0 0; accent-color: var(--blue); }
+
+/* The questions: one sheet, one question under another. */
+.questions { padding: 0 1.25rem; border: 1px solid var(--rule); border-radius: .75rem; background: var(--sheet); }
+.questions > .error { padding-top: 1.25rem; }
+.scale, .comment { padding: 1.375rem 0; }
+.scale + .scale, .scale + .comment { border-top: 1px solid var(--rule); }
+.scale legend { margin-bottom: .75rem; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid #8794ad; border-radius: .5rem; }
+.steps label { position: relative; cursor: pointer; }
+.steps label + label { border-inline-start: 1px solid #8794ad; }
+.steps input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.steps span { display: grid; place-items: center; height: 3.125rem; font-size: 1.1875rem; font-weight: 700; }
+.steps label:first-child span { border-start-start-radius: .4375rem; border-end-start-radius: .4375rem; }
+.steps label:last-child span { border-start-end-radius: .4375rem; border-end-end-radius: .4375rem; }
+.steps input:hover + span { background: var(--blue-soft); }
+.steps input:checked + span { color: #fff; background: var(--blue); }
+.steps input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.ends { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: .375rem; color: var(--soft); font-size: .9375rem; line-height: 1.5; }
+.ends span:last-child { text-align: end; }
+.bad .steps { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
+.send { position: sticky; bottom: 0; margin: 0 -1.25rem; padding: .75rem 1.25rem; border-top: 1px solid var(--rule); border-radius: 0 0 .75rem .75rem; background: var(--sheet); }
+.progress { margin-bottom: .5rem; color: var(--soft); font-size: .9375rem; line-height: 1.5; }
+.progress:empty { display: none; }
+
+/* The twelve weeks. */
+.line { margin: 1.25rem 0 1.5rem; }
+.line svg { display: block; width: 100%; height: auto; overflow: visible; }
+.line path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.line .beat path { stroke: var(--beat); }
+.line .missed path { stroke: #98a4ba; }
+.line .ahead path { stroke: #b4bfd2; stroke-dasharray: 1 6.25; }
+.line circle { fill: var(--paper); stroke: var(--beat); stroke-width: 2.5; }
+.line text { fill: var(--soft); font-size: 13px; text-anchor: middle; }
+.line rect { fill: var(--ink); }
+.line .now { fill: #fff; font-weight: 700; }
