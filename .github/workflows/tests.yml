@@ -30,6 +30,7 @@ jobs:
       - name: Check the database
         run: |
           mysql -h 127.0.0.1 -u root --default-character-set=utf8mb4 --table pulsemind < database/checks/phase1.sql | tee check.txt
+          test "$(grep -c "| OK " check.txt)" -eq 11      # an empty result must not count as a success
           ! grep -q FAIL check.txt
       - name: Tests
         run: |
