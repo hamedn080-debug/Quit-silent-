@@ -1,0 +1,2 @@
+# Quit-silent-
+Silent resignation 
